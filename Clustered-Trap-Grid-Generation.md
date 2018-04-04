@@ -1,1 +1,1 @@
-![](assets/anim1.gif)
+![](https://github.com/awong234/CT_sim/blob/master/assets/anim1.gif)
