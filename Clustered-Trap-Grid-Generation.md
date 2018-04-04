@@ -1,1 +1,1 @@
-![]('assets/anim1.gif')
+![](../assets/anim1.gif)
