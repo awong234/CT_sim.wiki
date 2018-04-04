@@ -1,1 +1,1 @@
-text
+![](assets/anim1.gif)
