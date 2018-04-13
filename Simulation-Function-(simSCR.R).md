@@ -36,8 +36,6 @@ You will notice that this portion of the script is dependent upon `X`, which is 
 
 ![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/figure-html/unnamed-chunk-3-1.png)
 
-![](simDemo_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
-
 The horizontal and vertical lines are the boundaries of this state space 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\mathcal{S}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathcal{S}" title="\mathcal{S}" /></a>. 
 By setting these boundaries, we basically state that any animal activity centers *outside* of 
