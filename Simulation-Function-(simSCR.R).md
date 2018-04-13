@@ -170,6 +170,7 @@ Okay so in the above, we first make a matrix `lamd`, which is the *expected* int
 
 ![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/figure-html/unnamed-chunk-9-1.png)
 
+![](simDemo_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
 
+In the image above, I've reformatted the traps to be white triangles, and activity centers to be red circles. We can see that expected use is greater where there are a bunch of activity centers clustered close together, and drops off with distance. This makes perfect sense. Note that this is *expectation* in the statistical sense as well as colloquial sense; illustrated are the mean values that we should expect to see in simulation. Since we are simulating Poisson random variables, the variance is equal to the mean. 
 
-In the image above, we can see that expected use is greater where there are a bunch of activity centers clustered close together, and drops off with distance. This makes perfect sense.
