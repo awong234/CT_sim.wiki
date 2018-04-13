@@ -57,10 +57,11 @@ Once the state space has been defined, it is simple to simulate uniformly distri
 
 
 ```r
+set.seed(1)
 N = 120
 s = cbind(
-  runif(N, min(X[,1])-buff,max(X[,1])+buff), 
-  runif(N,min(X[,2])-buff,max(X[,2])+buff)
+  runif(N, min(X[,1])-buff, max(X[,1])+buff), 
+  runif(N, min(X[,2])-buff, max(X[,2])+buff)
   )
 ```
 
@@ -70,3 +71,11 @@ I've broken up the lines so you might see what commands do what. First, we speci
 * Random uniform selection of y positions. 
 
 `runif()` takes three arguments; the first is the number of random draws we want (N), the second is the lower limit of the range, and the third is the upper limit of the range. We specify the lower limit to be the minimum of the `X` (traps) minus the buffer, and the upper limit is the maximum of the traps plus a buffer, in both the x (indexed by `X[,1]`) and y (indexed by `X[,2]`)
+
+Now that we've run that, let's take a look at those positions.
+
+![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/figure-html/unnamed-chunk-5-1.png)
+
+
+
+I've made the activity centers in `s` x's.
