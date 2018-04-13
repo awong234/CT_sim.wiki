@@ -89,6 +89,10 @@ I've made the activity centers in `s` x's. That's it! We have simulated the anim
 The distance between each element of `s` and `X` tells us about the probability that an animal will be captured. The basic assumption is that animal activity centers that are located closer to traps are more likely to be captured than animals with activity centers further away. Conversely, animals with a *lot* of captures in a particular set of traps relative to other traps *probably* have activity centers close to those traps - this is the basis for the estimation of `s`, `sigma`, and `p_0`, we try to find the values of these that make the most sense given what we have observed. 
 
 
+```r
+D_traps = e2dist(s, X)   # compute distance between each activity center and each trap
+D_grid = e2dist(s, Xgrid)
+```
 
 (Note: I have taken some liberty expanding the distance matrix into two matrices, for clarity)
 
