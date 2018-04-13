@@ -144,11 +144,32 @@ Notice that there are three rows of the output matrix, and two columns; just as 
 Now that we have distances between traps and activity centers, as well as distances between the grid and activity centers, we can do more. 
 
 
+```r
+# use intensity
+lamd<- lam0*exp(-D_grid*D_grid/(2*sigma*sigma))
+J = nrow(Xgrid)
+# Simulate USE history of each pixel according to a Poisson use model
+# This is on the GRID, not at the traps.
+y.use <-array(0,dim=c(N,J,K))
+
+for(i in 1:N){ # For each individual
+  
+ for(j in 1:J){ # For each pixel on the grid
+   
+   for(k in 1:K){ # For each occasion
+     
+     y.use[i,j,k]=rpois(1,lamd[i,j]) # How many times did individual i use pixel j?
+   }
+ }
+}
+```
 
 (Note: I've again taken the liberty of splitting up the functions a little bit)
 
 Okay so in the above, we first make a matrix `lamd`, which is the *expected* intensity of use at every pixel on the landscape. What does this look like? 
 
-![](simDemo_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
+![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/figure-html/unnamed-chunk-9-1.png)
+
+
 
 In the image above, we can see that expected use is greater where there are a bunch of activity centers clustered close together, and drops off with distance. This makes perfect sense.
