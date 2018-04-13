@@ -180,4 +180,4 @@ Turning now to the `y.use` that we simulated: we used the *expected* intensity a
 
 ![](simDemo_files/anim1.gif)
 
-![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/figure-html/unnamed-chunk-9-1.png)
+![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/anim1.gif)
