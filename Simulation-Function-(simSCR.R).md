@@ -175,7 +175,7 @@ Okay so in the above, we first make a matrix `lamd`, which is the *expected* int
 
 ![](simDemo_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
 
-In the image above, I've reformatted the traps to be white triangles, and activity centers to be red circles. We can see that expected use is greater where there are a bunch of activity centers clustered close together, and drops off with distance. This makes perfect sense. Note that this is *expectation* in the statistical sense as well as colloquial sense; illustrated are the mean values that we should expect to see in simulation. Since we are simulating Poisson random variables, the variance is equal to the mean. 
+In the image above, I've reformatted the traps to be white triangles, and activity centers to be red circles. We can see that expected use is greater where there are a bunch of activity centers clustered close together, and drops off with distance. This makes perfect sense. Note that this is *expectation* in the statistical sense as well as colloquial sense; illustrated are the mean values that we should expect to see in simulation. Since we are simulating Poisson random variables, the variance is equal to the mean. Also, keep in mind that this is `lam.j` used in calculating expected occupancy.
 
 Turning now to the `y.use` that we simulated: we used the *expected* intensity as the mean for the simulation. We use `rpois()`, which takes two arguments -- how many random variables to simulate, and the mean intensity of the Poisson distribution. We plug in the `lamd` into the second argument, and simulate one random outcome per pixel grid. This is how it looks SIMULATED for a bunch of occasions conditional on the activity centers we've already generated. Simulation is a great way to observe the variability in your model that may be difficult to convey with variances and model assumptions. 
 
@@ -199,3 +199,20 @@ Given what we have obtained we should be able to say something about total occup
 <a href="https://www.codecogs.com/eqnedit.php?latex=\lambda_{g}&space;=&space;\sum_{i=1}^N&space;\lambda_0&space;*&space;\exp(-\frac{\text{dist}(g,s_i)^2}{\sigma^2})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\lambda_{g}&space;=&space;\sum_{i=1}^N&space;\lambda_0&space;*&space;\exp(-\frac{\text{dist}(g,s_i)^2}{\sigma^2})" title="\lambda_{g} = \sum_{i=1}^N \lambda_0 * \exp(-\frac{\text{dist}(g,s_i)^2}{\sigma^2})" /></a>
 
 Where, `g` is a grid pixel, `s_i` an activity center location, `lambda_grid` the total expected use intensity summed over all individuals, `p` the expected probability of use (again over all individuals), and finally `psi` is the expected probability of occupancy after `K` occasions.
+
+In short, lambda increases when `s_i` is closest to pixel `g`, and the sum over all individuals (`lambda_g`) will be greater when more individuals are closer to pixel `g`.
+
+Probability of use decreases with decreasing `lambda_g`, and trends toward 1 when `lambda_g` is large; that makes sense. 
+
+Finally, probability of occupancy increases with increasing `p_g`, as well as more occasions `K`.
+
+The code to perform this is as follows (again, slightly adapted for clarity):
+
+
+```r
+lamd = lam0*exp(-D_grid*D_grid/(2*sigma*sigma)) # lam0, D_grid, sigma all defined earlier.
+lam.j = colSums(lamd) # Sum over all individuals - this is the figure of expected use above.
+p.grid = 1-exp(-lam.j) #Calculate probability of use per pixel
+psi.grid = 1-(1-p.grid)^K # Calcualte psi per pixel
+```
+
