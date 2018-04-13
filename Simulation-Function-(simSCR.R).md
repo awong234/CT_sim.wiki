@@ -231,16 +231,16 @@ lamd<- lam0*exp(-D_traps*D_traps/(2*sigma*sigma))
 J = nrow(X)
 
 # Simulate USE history of each pixel according to a Poisson use model
-# This is on the GRID, not at the traps.
+# This is at the TRAPS.
 y.use <-array(0,dim=c(N,J,K))
 
 for(i in 1:N){ # For each individual
   
- for(j in 1:J){ # For each pixel on the grid
+ for(j in 1:J){ # For each trap
    
    for(k in 1:K){ # For each occasion
      
-     y.use[i,j,k]=rpois(1,lamd[i,j]) # How many times did individual i use pixel j?
+     y.use[i,j,k]=rpois(1,lamd[i,j]) # How many times did individual i use trap j?
      
    }
  }
