@@ -84,7 +84,9 @@ Now that we've run that, let's take a look at those positions.
 
 I've made the activity centers in `s` x's. That's it! We have simulated the animal activity centers. Do note that this is *not* the positions of the animals themselves, just the point at which they are most likely to be found. 
 
-# Computing the distance matrix between `s` and `X`. 
+# Simulating data
+
+## Computing the distance matrix between `s` and `X`. 
 
 The distance between each element of `s` and `X` tells us about the probability that an animal will be captured. The basic assumption is that animal activity centers that are located closer to traps are more likely to be captured than animals with activity centers further away. Conversely, animals with a *lot* of captures in a particular set of traps relative to other traps *probably* have activity centers close to those traps - this is the basis for the estimation of `s`, `sigma`, and `p_0`, we try to find the values of these that make the most sense given what we have observed. 
 
@@ -159,6 +161,7 @@ for(i in 1:N){ # For each individual
    for(k in 1:K){ # For each occasion
      
      y.use[i,j,k]=rpois(1,lamd[i,j]) # How many times did individual i use pixel j?
+     
    }
  }
 }
@@ -183,3 +186,16 @@ In the below plot, the black areas from the expected intensity should nearly alw
 ![](simDemo_files/anim1.gif)
 
 ![](https://github.com/awong234/CT_sim/blob/master/rmd/simDemo_files/anim1.gif)
+
+
+## Estimating total occupancy on the landscape
+
+Given what we have obtained we should be able to say something about total occupancy on the landscape. Conceptually, this is
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\psi_g&space;&=&space;1&space;-&space;(1-p_g)^K" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\psi_g&space;&=&space;1&space;-&space;(1-p_g)^K" title="\psi_g &= 1 - (1-p_g)^K" /></a>
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_g&space;=&space;1&space;-&space;\exp(\lambda_{g})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_g&space;=&space;1&space;-&space;\exp(\lambda_{g})" title="p_g = 1 - \exp(\lambda_{g})" /></a>
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\lambda_{grid}&space;=&space;\sum_{i=1}^N&space;\lambda_0&space;*&space;\exp(-\frac{\text{dist}(g,s_i)^2}{\sigma^2})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\lambda_{grid}&space;=&space;\sum_{i=1}^N&space;\lambda_0&space;*&space;\exp(-\frac{\text{dist}(g,s_i)^2}{\sigma^2})" title="\lambda_{grid} = \sum_{i=1}^N \lambda_0 * \exp(-\frac{\text{dist}(g,s_i)^2}{\sigma^2})" /></a>
+
+Where, `g` is a grid pixel, `s_i` an activity center location, `lambda_grid` the total expected use intensity summed over all individuals, `p` the expected probability of use (again over all individuals), and finally `psi` is the expected probability of occupancy after `K` occasions.
