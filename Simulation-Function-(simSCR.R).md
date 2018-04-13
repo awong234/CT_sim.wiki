@@ -216,3 +216,45 @@ p.grid = 1-exp(-lam.j) #Calculate probability of use per pixel
 psi.grid = 1-(1-p.grid)^K # Calcualte psi per pixel
 ```
 
+With the data that we simulate next, we would like to estimate this total occupancy (under an occupancy framework) and N (under SCR) as closely as possible, and see which designs are best for these purposes.
+
+## Simulating occupancy and SCR data
+
+The code for simulating the occupancy data thins the realized use by a certain amount `thinning.rate1`. Since we didn't simulate use at the trap locations before (the `simSCR` script does it all at the same time), we'll do it here. Here I use the `D_traps` object for distances instead of `D_grid`, since we're only interested in distances between traps and the activity centers for the simulation of use here. I include that once again for clarity.
+
+
+```r
+D_traps = e2dist(s, X)   # compute distance between each activity center and each trap
+
+# use intensity AT THE TRAPS
+lamd<- lam0*exp(-D_traps*D_traps/(2*sigma*sigma))
+J = nrow(X)
+
+# Simulate USE history of each pixel according to a Poisson use model
+# This is on the GRID, not at the traps.
+y.use <-array(0,dim=c(N,J,K))
+
+for(i in 1:N){ # For each individual
+  
+ for(j in 1:J){ # For each pixel on the grid
+   
+   for(k in 1:K){ # For each occasion
+     
+     y.use[i,j,k]=rpois(1,lamd[i,j]) # How many times did individual i use pixel j?
+     
+   }
+ }
+}
+
+# Simulate detections (for occupancy) and then individual identification (for SCR)
+y.det<- y.scr <-array(0,dim=c(N,J,K))
+for(i in 1:N){
+ for(j in 1:J){
+   for(k in 1:K){
+     y.det[i,j,k]=rbinom(1, y.use[i,j,k], prob=thinning.rate1)
+     y.scr[i,j,k]=rbinom(1, y.det[i,j,k], prob=thinning.rate2)
+   }
+ }
+}
+```
+
